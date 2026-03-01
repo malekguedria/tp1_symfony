@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tâches{% endblock %}
+
+{% block body %}
+<h1>Liste des tâches</h1>
+
+<a href="{{ path('app_tache_ajouter') }}" class="btn btn-primary mb-3">
+    Ajouter
+</a>
+
+{% for tache in taches %}
+    <div class="card mb-2 p-3">
+        <strong class="{% if tache.terminee %}text-decoration-line-through{% endif %}">
+            {{ tache.titre }}
+        </strong>
+
+        <div>
+            {% if tache.terminee %}
+                ✅ Terminée
+            {% else %}
+                ❌ En cours
+                <a href="{{ path('app_tache_terminer', {'id': tache.id}) }}" class="btn btn-sm btn-success">
+                    Terminer
+                </a>
+            {% endif %}
+        </div>
+
+        <a href="{{ path('app_tache_detail', {'id': tache.id}) }}">
+            Voir détail
+        </a>
+    </div>
+{% else %}
+    <p>Aucune tâche.</p>
+{% endfor %}
+
+{% endblock %}
