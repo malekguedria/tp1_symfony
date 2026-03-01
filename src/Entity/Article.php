@@ -1,8 +1,18 @@
-use Symfony\Component\Validator\Constraints as Assert;
+<?php
 
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\DBAL\Types\Types;
+
+#[ORM\Entity]
 class Article
 {
-    // ... autres propriétés
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le titre ne peut pas être vide.')]
@@ -11,10 +21,6 @@ class Article
         max: 255,
         minMessage: 'Le titre doit contenir au moins {{ limit }} caractères.',
         maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.'
-        #[Assert\Regex(
-        pattern: '/^[a-zA-ZÀ-ÿ\s\-]+$/',
-        message: 'Le nom de l\'auteur ne peut contenir que des lettres, espaces et tirets.'
-)]
     )]
     private ?string $titre = null;
 
@@ -31,7 +37,12 @@ class Article
     #[Assert\Length(
         min: 2,
         max: 100,
-        minMessage: 'Le nom de l\'auteur doit contenir au moins {{ limit }} caractères.'
+        minMessage: 'Le nom de l\'auteur doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le nom de l\'auteur ne peut pas dépasser {{ limit }} caractères.'
+    )]
+    #[Assert\Regex(
+        pattern: '/^[a-zA-ZÀ-ÿ\s\-]+$/',
+        message: 'Le nom de l\'auteur ne peut contenir que des lettres, espaces et tirets.'
     )]
     private ?string $auteur = null;
 
@@ -39,5 +50,18 @@ class Article
     #[Assert\NotNull(message: 'La date de création est obligatoire.')]
     private ?\DateTimeInterface $dateCreation = null;
 
-    // ... reste du code
+    #[ORM\ManyToOne(inversedBy: 'articles')]
+    private ?Categorie $categorie = null;
+
+    public function getCategorie(): ?Categorie
+    {
+        return $this->categorie;
+    }
+
+    public function setCategorie(?Categorie $categorie): static
+    {
+        $this->categorie = $categorie;
+
+        return $this;
+    }
 }

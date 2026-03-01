@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Article;
+use App\Entity\Categorie;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
@@ -56,7 +58,15 @@ class ArticleType extends AbstractType
                 'label' => '💾 Enregistrer',
                 'attr' => ['class' => 'btn btn-primary w-100'],
             ])
-        ;
+            ->add('categorie', EntityType::class, [
+                'class' => Categorie::class,
+                'choice_label' => 'nom',
+                'label' => 'Catégorie',
+                'placeholder' => '-- Choisir une catégorie --',
+                'required' => false,
+                'attr' => ['class' => 'form-control'],
+            ])
+                    ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
