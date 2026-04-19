@@ -1,8 +1,18 @@
+<?php
+
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Doctrine\DBAL\Types\Types;
 use Symfony\Component\Validator\Constraints as Assert;
 
+#[ORM\Entity]
 class Article
 {
-    // ... autres propriétés
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le titre ne peut pas être vide.')]
@@ -11,10 +21,10 @@ class Article
         max: 255,
         minMessage: 'Le titre doit contenir au moins {{ limit }} caractères.',
         maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.'
-        #[Assert\Regex(
+    )]
+    #[Assert\Regex(
         pattern: '/^[a-zA-ZÀ-ÿ\s\-]+$/',
-        message: 'Le nom de l\'auteur ne peut contenir que des lettres, espaces et tirets.'
-)]
+        message: 'Le titre ne peut contenir que des lettres, espaces et tirets.'
     )]
     private ?string $titre = null;
 
@@ -39,5 +49,5 @@ class Article
     #[Assert\NotNull(message: 'La date de création est obligatoire.')]
     private ?\DateTimeInterface $dateCreation = null;
 
-    // ... reste du code
+    // getters & setters here...
 }
