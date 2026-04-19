@@ -50,4 +50,52 @@ class Article
     private ?\DateTimeInterface $dateCreation = null;
 
     // getters & setters here...
+    public function getId(): ?int
+{
+    return $this->id;
+}
+
+public function getTitre(): ?string
+{
+    return $this->titre;
+}
+
+public function setTitre(string $titre): static
+{
+    $this->titre = $titre;
+    return $this;
+}
+
+public function getContenu(): ?string
+{
+    return $this->contenu;
+}
+
+public function setContenu(string $contenu): static
+{
+    $this->contenu = $contenu;
+    return $this;
+}
+
+public function getAuteur(): ?string
+{
+    return $this->auteur;
+}
+
+public function setAuteur(string $auteur): static
+{
+    $this->auteur = $auteur;
+    return $this;
+}
+
+public function getDateCreation(): ?\DateTimeInterface
+{
+    return $this->dateCreation;
+}
+
+public function setDateCreation(\DateTimeInterface $dateCreation): static
+{
+    $this->dateCreation = $dateCreation;
+    return $this;
+}
 }

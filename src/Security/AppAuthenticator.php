@@ -51,4 +51,8 @@ public function onAuthenticationSuccess(Request $request, TokenInterface $token,
     // Modifiez cette ligne pour rediriger vers l'accueil
     return new RedirectResponse($this->urlGenerator->generate('app_accueil'));
 }
+public function getLoginUrl(Request $request): string
+    {
+        return $this->urlGenerator->generate(self::LOGIN_ROUTE);
+    }
 }
